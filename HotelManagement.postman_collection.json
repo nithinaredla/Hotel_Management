@@ -1,0 +1,156 @@
+{
+  "info": {
+    "name": "Hotel Management API",
+    "_postman_id": "c7d3b9a1-3f4d-4d5e-8b5e-xxxx",
+    "description": "Postman collection for Hotel Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "accessToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Get Room Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/rooms/154/dashboard",
+          "host": ["{{baseUrl}}"],
+          "path": ["rooms", "154", "dashboard"]
+        }
+      }
+    },
+    {
+      "name": "Checkout Reservation",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"checked_by\": \"guest\",\n  \"time\": \"2025-07-20T10:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/reservations/101/checkout",
+          "host": ["{{baseUrl}}"],
+          "path": ["reservations", "101", "checkout"]
+        }
+      }
+    },
+    {
+      "name": "Get Cleaning Requests",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservations/101/services/clean-room",
+          "host": ["{{baseUrl}}"],
+          "path": ["reservations", "101", "services", "clean-room"]
+        }
+      }
+    },
+    {
+      "name": "Post Cleaning Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reservation_id\": 101,\n  \"notes\": \"Please clean after 3 PM\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/services/clean-room",
+          "host": ["{{baseUrl}}"],
+          "path": ["services", "clean-room"]
+        }
+      }
+    },
+    {
+      "name": "Update DND",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"is_active\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/reservations/101/dnd",
+          "host": ["{{baseUrl}}"],
+          "path": ["reservations", "101", "dnd"]
+        }
+      }
+    },
+    {
+      "name": "Update Lighting Controls",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"master_light\": true,\n  \"reading_light\": false,\n  \"master_curtain\": false,\n  \"master_window\": false,\n  \"light_mode\": \"Warm\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/rooms/154/controls",
+          "host": ["{{baseUrl}}"],
+          "path": ["rooms", "154", "controls"]
+        }
+      }
+    },
+    {
+      "name": "Report Technical Issue",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reservation_id\": 101,\n  \"room_id\": 154,\n  \"description\": \"Air conditioning not working\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/technical-issues",
+          "host": ["{{baseUrl}}"],
+          "path": ["technical-issues"]
+        }
+      }
+    },
+    {
+      "name": "Submit Feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reservation_id\": 101,\n  \"comments\": \"The stay was amazing, staff very helpful.\",\n  \"rating\": 5\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/feedback",
+          "host": ["{{baseUrl}}"],
+          "path": ["feedback"]
+        }
+      }
+    }
+  ]
+}
